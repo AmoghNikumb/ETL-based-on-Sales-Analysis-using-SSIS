@@ -1,0 +1,517 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/5/2025 7:58:22 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-MV3H56G"
+  DTS:CreatorName="DESKTOP-MV3H56G\ADMIN"
+  DTS:DTSID="{CCA5ECA2-14C9-4221-B8B6-6A282BEF694D}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="16393"
+  DTS:ObjectName="DimDatesFromExcel"
+  DTS:PackageType="5"
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{21EDDE17-4E7C-4E16-A642-A0A0B9C9DBDB}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{80342834-65F2-4F6E-9AAB-AD64AA093E98}"
+      DTS:ObjectName="Excel Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\ADMIN\OneDrive\Desktop\ETL\DimDate.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LocalHost.SalesAnalysisApr2025]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{DFC9C826-D583-47CB-AACD-AEE41D7B7AF2}"
+      DTS:ObjectName="LocalHost.SalesAnalysisApr2025">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.;Initial Catalog=SalesAnalysisApr2025;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Data Flow Task"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{0E5D1A84-E481-4A71-B8D6-62C8D91373F7}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Data Flow Task">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Data Flow Task\SRC DimDate Excel File"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="SRC DimDate Excel File"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">Sheet1$</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task\SRC DimDate Excel File.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[DatePK]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].ExternalColumns[DatePK]"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[DatePK]"
+                      name="DatePK"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[DimDate]"
+                      dataType="date"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].ExternalColumns[DimDate]"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[DimDate]"
+                      name="DimDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[CalenderYear]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].ExternalColumns[CalenderYear]"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[CalenderYear]"
+                      name="CalenderYear"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[MonthName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].ExternalColumns[MonthName]"
+                      length="255"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[MonthName]"
+                      name="MonthName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[MonthNo]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].ExternalColumns[MonthNo]"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[MonthNo]"
+                      name="MonthNo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[Quarter]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].ExternalColumns[Quarter]"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[Quarter]"
+                      name="Quarter"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].ExternalColumns[DatePK]"
+                      dataType="r8"
+                      name="DatePK" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].ExternalColumns[DimDate]"
+                      dataType="date"
+                      name="DimDate" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].ExternalColumns[CalenderYear]"
+                      dataType="r8"
+                      name="CalenderYear" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].ExternalColumns[MonthName]"
+                      dataType="wstr"
+                      length="255"
+                      name="MonthName" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].ExternalColumns[MonthNo]"
+                      dataType="r8"
+                      name="MonthNo" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].ExternalColumns[Quarter]"
+                      dataType="r8"
+                      name="Quarter" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output].Columns[DatePK]"
+                      dataType="r8"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output].Columns[DatePK]"
+                      name="DatePK" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output].Columns[DimDate]"
+                      dataType="date"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output].Columns[DimDate]"
+                      name="DimDate" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output].Columns[CalenderYear]"
+                      dataType="r8"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output].Columns[CalenderYear]"
+                      name="CalenderYear" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output].Columns[MonthName]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output].Columns[MonthName]"
+                      name="MonthName" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output].Columns[MonthNo]"
+                      dataType="r8"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output].Columns[MonthNo]"
+                      name="MonthNo" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output].Columns[Quarter]"
+                      dataType="r8"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output].Columns[Quarter]"
+                      name="Quarter" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="SRC- SalesAnalysisApril2025-DimDate"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimDate]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[LocalHost.SalesAnalysisApr2025]"
+                  connectionManagerRefId="Package.ConnectionManagers[LocalHost.SalesAnalysisApr2025]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input].Columns[MonthName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="MonthName"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input].ExternalColumns[MonthName]"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[MonthName]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input].Columns[MonthNo]"
+                      cachedDataType="r8"
+                      cachedName="MonthNo"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input].ExternalColumns[MonthNo]"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[MonthNo]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input].Columns[Quarter]"
+                      cachedDataType="r8"
+                      cachedName="Quarter"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input].ExternalColumns[Quarter]"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[Quarter]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input].Columns[DimDate]"
+                      cachedDataType="date"
+                      cachedName="DimDate"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input].ExternalColumns[CalenderDate]"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[DimDate]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input].Columns[CalenderYear]"
+                      cachedDataType="r8"
+                      cachedName="CalenderYear"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input].ExternalColumns[CalenderYear]"
+                      lineageId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output].Columns[CalenderYear]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input].ExternalColumns[DatePK]"
+                      dataType="i4"
+                      name="DatePK" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input].ExternalColumns[CalenderDate]"
+                      dataType="dbDate"
+                      name="CalenderDate" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input].ExternalColumns[CalenderYear]"
+                      dataType="i4"
+                      name="CalenderYear" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input].ExternalColumns[MonthName]"
+                      dataType="wstr"
+                      length="50"
+                      name="MonthName" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input].ExternalColumns[MonthNo]"
+                      dataType="i4"
+                      name="MonthNo" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input].ExternalColumns[Quarter]"
+                      dataType="i4"
+                      name="Quarter" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Data Flow Task.Paths[Excel Source Output]"
+              endId="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate.Inputs[OLE DB Destination Input]"
+              name="Excel Source Output"
+              startId="Package\Data Flow Task\SRC DimDate Excel File.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="153.333333333334,42.6666666666667"
+          Id="Package\Data Flow Task"
+          TopLeft="5.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Data Flow Task">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="196,42.6666666666667"
+          Id="Package\Data Flow Task\SRC DimDate Excel File"
+          TopLeft="485.999985516072,210.99999371171" />
+        <NodeLayout
+          Size="265.333333333334,42.6666666666667"
+          Id="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate"
+          TopLeft="562.999983221293,319.999990463257" />
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[Excel Source Output]"
+          TopLeft="583.999985516072,253.666660378377">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="111.666664371888,66.3333300848803"
+              Start="0,0"
+              End="111.666664371888,58.8333300848803">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.1666650424402" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.1666650424402"
+                    Point2="0,33.1666650424402"
+                    Point3="4,33.1666650424402" />
+                  <mssgle:LineSegment
+                    End="107.666664371888,33.1666650424402" />
+                  <mssgle:CubicBezierSegment
+                    Point1="107.666664371888,33.1666650424402"
+                    Point2="111.666664371888,33.1666650424402"
+                    Point3="111.666664371888,37.1666650424402" />
+                  <mssgle:LineSegment
+                    End="111.666664371888,58.8333300848803" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Data Flow Task\SRC DimDate Excel File">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Data Flow Task\SRC- SalesAnalysisApril2025-DimDate">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
