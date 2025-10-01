@@ -1,0 +1,6 @@
+SELECT [OrderID]
+      ,[ProductID]
+      ,[UnitPrice]
+      ,[Quantity]
+      ,[Discount]
+  FROM [SalesAnalysisApr2025].[dbo].[stgOrderDetails]
